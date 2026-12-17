@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 1rem;
+  --background: #ffffff;
+  --foreground: #06121c;
+  --card: #ffffff;
+  --card-foreground: #06121c;
+  --primary: #0068b5;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #06121c;
+  --muted: #f3f6f9;
+  --muted-foreground: #5a6b79;
+  --border: #e2e8ee;
+  --destructive: #d92d20;
+  --ring: #0068b5;
+}
+
+.dark {
+  --background: #06121c;
+  --foreground: #f4f8fb;
+  --card: #0b1b28;
+  --card-foreground: #f4f8fb;
+  --primary: #1a82cf;
+  --primary-foreground: #ffffff;
+  --secondary: #12273a;
+  --secondary-foreground: #f4f8fb;
+  --muted: #0f2132;
+  --muted-foreground: #8fa3b3;
+  --border: #1b3246;
+  --destructive: #f04438;
+  --ring: #1a82cf;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.6 0.23 25 / 0.35); }
+  50% { box-shadow: 0 0 0 6px oklch(0.6 0.23 25 / 0); }
+}
+.overdue-pulse {
+  animation: ring-pulse 1.8s ease-in-out infinite;
+}
